@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mother cows @Yala - Job Application</title>
+
+<style>
+  :root {
+    --primary-color: #123877;
+    --bg-overlay: rgba(234, 228, 206, 0.85); /* สีเดิมแต่โปร่งแสง */
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --border-color: #ddd;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* ใส่รูปพื้นหลังและจางสีทับ */
+    background: linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+                url('https://lh3.googleusercontent.com/d/1t3X8U8Q1n7N2W_W-uYf1I8L1yYyYyYyY'); /* แก้ไข URL รูปภาพภายหลังหากจำเป็น */
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+  }
+
+  .container {
+    max-width: 850px;
+    margin: auto;
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    backdrop-filter: blur(5px); /* เพิ่มความละมุน */
+  }
+
+  .logo-header {
+    display: block;
+    margin: 0 auto 10px;
+    max-width: 150px;
+    border-radius: 50%;
+  }
+
+  h1 { color: var(--primary-color); text-align: center; margin-bottom: 5px; }
+  h3 { color: var(--primary-color); text-align: center; font-weight: normal; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+  
+  label { font-weight: 600; color: var(--primary-color); display: block; margin-top: 20px; margin-bottom: 8px; }
+
+  input[type="text"], input[type="tel"], input[type="date"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px rgba(18, 56, 119, 0.2);
+  }
+
+  .row { display: flex; gap: 15px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 150px; }
+
+  .checkbox-list { display: flex; flex-direction: column; gap: 12px; padding: 5px; }
+  .checkbox-item { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+
+  .inline-group { display: flex; align-items: center; gap: 10px; }
+  .small-input { width: 80px !important; }
+
+  button {
+    width: 100%;
+    padding: 18px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 35px;
+    transition: transform 0.2s, background 0.3s;
+  }
+
+  button:hover { background: #1d4d9e; transform: translateY(-2px); }
+  button:active { transform: translateY(0); }
+  button:disabled { background: #ccc; cursor: not-allowed; }
+
+  @media (max-width: 600px) {
+    .row { flex-direction: column; gap: 0; }
+    .container { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Mother cows @Yala</h1>
+  <h3>แบบฟอร์มกรอกข้อมูลสมัครงาน</h3>
+
+  <form id="jobForm">
+    
+    <label>ชื่อ-นามสกุล</label>
+    <div class="row">
+      <div style="flex: 0.4;">
+        <select id="title">
+          <option>นาย</option>
+          <option>นาง</option>
+          <option>นางสาว</option>
+        </select>
+      </div>
+      <div><input type="text" id="firstname" placeholder="ชื่อจริง" required></div>
+      <div><input type="text" id="lastname" placeholder="นามสกุล" required></div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>ชื่อเล่น</label>
+        <input type="text" id="nickname">
+      </div>
+      <div>
+        <label>หมายเลขโทรศัพท์</label>
+        <input type="tel" id="phone" pattern="[0-9]{10}" required placeholder="08XXXXXXXX">
+      </div>
+    </div>
+
+    <label>Line ID</label>
+    <input type="text" id="lineid">
+
+    <label>วัน/เดือน/ปี เกิด</label>
+    <div class="row">
+      <div style="flex: 2;">
+        <input type="date" id="birthdate" required>
+      </div>
+      <div class="inline-group" style="flex: 1;">
+        <input type="text" id="age" class="small-input" readonly placeholder="อายุ">
+        <span>ปี</span>
+      </div>
+    </div>
+
+    <label>ที่อยู่ปัจจุบัน</label>
+    <div class="row">
+      <div><input type="text" id="addr_no" placeholder="บ้านเลขที่"></div>
+      <div><input type="text" id="addr_moo" placeholder="หมู่ที่"></div>
+      <div><input type="text" id="addr_soi" placeholder="ซอย"></div>
+    </div>
+    <div class="row">
+      <div><input type="text" id="addr_road" placeholder="ถนน"></div>
+      <div><input type="text" id="addr_sub" placeholder="ตำบล/แขวง"></div>
+    </div>
+    <div class="row">
+      <div><input type="text" id="addr_dist" placeholder="อำเภอ/เขต"></div>
+      <div><input type="text" id="addr_prov" placeholder="จังหวัด"></div>
+    </div>
+
+    <label>สถานภาพสมรส</label>
+    <select id="marital">
+      <option>โสด</option>
+      <option>สมรส</option>
+      <option>หย่าร้าง</option>
+    </select>
+
+    <label>โรคประจำตัว (ถ้ามี)</label>
+    <input type="text" id="disease" placeholder="ระบุถ้ามี หรือใส่ -">
+
+    <div class="row">
+      <div>
+        <label>เงินเดือนที่คาดหวัง (บาท)</label>
+        <input type="number" id="salary">
+      </div>
+      <div>
+        <label>วันที่เริ่มงานได้</label>
+        <input type="date" id="startdate">
+      </div>
+    </div>
+
+    <label>ระดับการศึกษา</label>
+    <select id="education">
+      <option>ต่ำกว่ามัธยม</option>
+      <option>มัธยมต้น</option>
+      <option>มัธยมปลาย</option>
+      <option>ปวช.</option>
+      <option>ปวส.</option>
+      <option>ปริญญา</option>
+    </select>
+
+    <label>ภาษาที่สามารถสื่อสารได้ (เลือกได้มากกว่า 1)</label>
+    <div class="checkbox-list">
+      <label class="checkbox-item"><input type="checkbox" value="อังกฤษ"> อังกฤษ</label>
+      <label class="checkbox-item"><input type="checkbox" value="จีน"> จีน</label>
+      <label class="checkbox-item"><input type="checkbox" value="มลายู"> มลายู</label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="otherLang" value="อื่นๆ"> อื่นๆ 
+        <input type="text" id="otherText" placeholder="ระบุภาษา" style="margin-left:10px; width:150px; padding:5px;">
+      </label>
+    </div>
+
+    <label>ประวัติการทำงาน</label>
+    <textarea id="workhistory" rows="3" placeholder="ระบุประสบการณ์ที่ผ่านมา"></textarea>
+
+    <label>ทำไมถึงอยากร่วมงานกับเรา?</label>
+    <textarea id="whyjoin" rows="2"></textarea>
+
+    <label>การถ่ายทำคอนเทนต์ (TikTok/Reels)</label>
+    <select id="content">
+      <option>สามารถมีส่วนร่วมได้</option>
+      <option>ไม่สะดวก</option>
+    </select>
+
+    <label>รูปถ่ายหน้าตรง</label>
+    <input type="file" id="photo" accept="image/*" required>
+
+    <button type="submit" id="submitBtn">ส่งข้อมูลใบสมัคร</button>
+
+  </form>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbytGmXBjuTU1hkHGcMlaeWn4Jyx3lH2wuB2r3-BZ9yQYBNhKrIc6BEULFsKiLHPz_f1kg/exec";
+
+  // คำนวณอายุอัตโนมัติ
+  document.getElementById("birthdate").addEventListener("change", function() {
+    const birth = new Date(this.value);
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    if (today.getMonth() < birth.getMonth() || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())) { age--; }
+    document.getElementById("age").value = age >= 0 ? age : 0;
+  });
+
+  // บีบอัดรูปภาพก่อนส่ง
+  function compressImage(file, maxWidth, quality) {
+    return new Promise((resolve) => {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = function() {
+        let w = img.width, h = img.height;
+        if (w > maxWidth) { h = Math.round(h * maxWidth / w); w = maxWidth; }
+        canvas.width = w;
+        canvas.height = h;
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL("image/jpeg", quality).split(",")[1]);
+      };
+      img.src = url;
+    });
+  }
+
+  document.getElementById("jobForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.innerText = "กำลังส่งข้อมูล...";
+
+    try {
+      const file = document.getElementById("photo").files[0];
+      
+      // บีบอัดรูปให้เล็กลง (max 800px, quality 60%)
+      const base64 = await compressImage(file, 800, 0.6);
+
+      const langs = [];
+      document.querySelectorAll('.checkbox-list input[type=checkbox]:checked').forEach(cb => {
+        langs.push(cb.id === "otherLang" ? "อื่นๆ: " + document.getElementById("otherText").value : cb.value);
+      });
+
+      const fullAddr = `เลขที่:${document.getElementById("addr_no").value} ม.:${document.getElementById("addr_moo").value} ต.:${document.getElementById("addr_sub").value} อ.:${document.getElementById("addr_dist").value} จ.:${document.getElementById("addr_prov").value}`;
+
+      const formData = {
+        fullname: document.getElementById("title").value + " " + document.getElementById("firstname").value + " " + document.getElementById("lastname").value,
+        nickname: document.getElementById("nickname").value,
+        phone: document.getElementById("phone").value,
+        lineid: document.getElementById("lineid").value,
+        age: document.getElementById("age").value,
+        address: fullAddr,
+        marital: document.getElementById("marital").value,
+        disease: document.getElementById("disease").value,
+        salary: document.getElementById("salary").value,
+        education: document.getElementById("education").value,
+        languages: langs.join(", "),
+        workhistory: document.getElementById("workhistory").value,
+        whyjoin: document.getElementById("whyjoin").value,
+        content: document.getElementById("content").value,
+        photo: base64,
+        photoType: "image/jpeg"
+      };
+
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(formData)
+      });
+
+      alert("ส่งข้อมูลเรียบร้อยแล้ว! ทีมงานจะติดต่อกลับโดยเร็วที่สุด");
+      document.getElementById("jobForm").reset();
+
+    } catch (err) {
+      console.error(err);
+      alert("เกิดข้อผิดพลาดในการส่งข้อมูล: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "ส่งข้อมูลใบสมัคร";
+    }
+  });
+</script>
+</body>
+</html>
